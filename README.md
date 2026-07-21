@@ -14,6 +14,21 @@ WP Studio / Cured Studio is a lightweight AI-powered WordPress staging workbench
 
 It helps users safely inspect, edit, test, and deploy WordPress changes without the overwhelm of VS Code, code-server, Cursor, or a generic IDE.
 
+## Naming Quick Reference
+
+- **Cured** -> Cured Hosting (curedhosting.com)
+- **Cured Hosting** -> parent hosting brand
+- **Cured Studio** -> the product (studio.curedhosting.com)
+- **WP Studio** -> developer-facing name for Cured Studio
+- **Site Brain** -> per-site persistent AI project context
+- **Safety Vault** -> append-only file archive, nothing ever overwrites anything
+- **The archive** -> CuredStudio/WP-Studio-Archive
+- **The repo** -> CuredStudio/WP-Studio
+
+Full details: [docs/NAMING.md](docs/NAMING.md)
+
+Live landing page: https://studio.curedhosting.com
+
 ## What This Is
 
 WP Studio is:

@@ -65,3 +65,18 @@ When given a task:
 8. Apply to staging only after approval.
 9. Recommend testing steps.
 10. Generate deploy review before production.
+## Naming Awareness
+
+When the user says:
+
+- "cured" -> Cured Hosting (curedhosting.com), the base brand and hosting company.
+- "cured hosting" -> the hosting company Cured Hosting.
+- "cured studio" or "the studio" -> the product Cured Studio, hosted at studio.curedhosting.com.
+- "wp studio" -> same as Cured Studio.
+- "site brain" -> per-site persistent AI context inside Cured Studio.
+- "safety vault" -> append-only archive of files/snapshots inside Cured Studio.
+- "the archive" -> https://github.com/CuredStudio/WP-Studio-Archive.
+- "the repo" or "the working repo" -> https://github.com/CuredStudio/WP-Studio.
+- "plague doctor" -> founder's personal creative brand and tools.
+
+Never assume "cured" means anything other than Cured Hosting unless the sentence clearly says otherwise.

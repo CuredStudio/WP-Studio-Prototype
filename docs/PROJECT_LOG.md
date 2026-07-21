@@ -18,3 +18,15 @@ Founding decisions:
 - Nothing ever overwrites anything.
 - AI acknowledgement/chatter must be configurable.
 - Security is non-negotiable.
+
+## Subdomain and Naming Established
+
+Cured Studio now has:
+- A public home at https://studio.curedhosting.com
+- A canonical naming guide at docs/NAMING.md
+- A README naming quick reference
+- Naming awareness added to docs/AI_SYSTEM_PROMPT.md
+
+Interpretation rule:
+- "cured" refers to Cured Hosting (curedhosting.com) unless clearly stated otherwise.
+- "cured studio" and "wp studio" refer to this product.
