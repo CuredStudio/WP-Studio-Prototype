@@ -1,0 +1,472 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WP Studio / Cured Studio Mockup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#071016;
+  --panel:#0d1822;
+  --panel2:#111f2b;
+  --border:#203242;
+  --text:#d7e1ea;
+  --muted:#7f93a5;
+  --green:#2ee68a;
+  --green2:#173f2b;
+  --amber:#f5b942;
+  --blue:#63b3ff;
+  --red:#ff6b6b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,system-ui,sans-serif}
+button,textarea,select{font:inherit}
+button{cursor:pointer}
+.top{
+  height:56px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#08121a
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{height:34px;width:34px;border-radius:10px;background:var(--green);color:#03140c;font-weight:900;display:flex;align-items:center;justify-content:center}
+.small{font-size:12px;color:var(--muted)}
+.pill{border:1px solid #6b4e16;background:#2b2110;color:var(--amber);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}
+.layout{height:calc(100vh - 56px);display:grid;grid-template-columns:250px 1fr 360px}
+.left,.right{background:#08121a;overflow:auto}
+.left{border-right:1px solid var(--border)}
+.right{border-left:1px solid var(--border)}
+.section{padding:16px;border-bottom:1px solid rgba(255,255,255,.04)}
+.h{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.nav button{width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-radius:8px;padding:8px 10px;margin:2px 0}
+.nav button:hover,.nav button.active{background:var(--panel2)}
+.main{display:grid;grid-template-rows:50px 1fr 170px;min-width:0}
+.filebar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:0 14px;background:#09141d}
+.tabs button{border:1px solid var(--border);background:var(--panel);color:var(--muted);padding:6px 10px;border-radius:8px;margin-left:4px}
+.tabs button.active{background:#213244;color:#fff}
+.work{overflow:auto;padding:16px}
+.editor,.diff,.explain,.previewBox{background:var(--panel);border:1px solid var(--border);border-radius:14px;min-height:100%;padding:16px}
+pre{margin:0;white-space:pre-wrap;font:13px/1.55 Consolas,Menlo,monospace}
+.diffline{font:13px/1.7 Consolas,Menlo,monospace;padding:2px 8px;border-left:3px solid transparent}
+.add{background:rgba(46,230,138,.12);border-left-color:var(--green);color:#bfffdc}
+.card{border:1px solid var(--border);background:var(--panel);border-radius:14px;padding:14px;margin-bottom:12px}
+.card.green{border-color:#245b3f;background:#0d2218}
+.card.amber{border-color:#60491b;background:#241b0d}
+.card.blue{border-color:#25537c;background:#0d1b2a}
+textarea{width:100%;height:88px;border-radius:10px;border:1px solid var(--border);background:#071016;color:var(--text);padding:10px;resize:vertical}
+.primary{background:var(--green);color:#03140c;border:0;border-radius:10px;padding:9px 12px;font-weight:800}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+.danger{background:var(--blue);color:#03101d;border:0;border-radius:10px;padding:9px 12px;font-weight:800}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.bottom{border-top:1px solid var(--border);background:#08121a;display:grid;grid-template-rows:38px 1fr}
+.tooltabs{border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 10px;gap:6px}
+.tooltabs button{background:transparent;color:var(--muted);border:0;border-radius:8px;padding:6px 10px}
+.tooltabs button.active{background:var(--panel2);color:#fff}
+.log{padding:10px;overflow:auto;color:#a7b6c5;font:12px/1.5 Consolas,Menlo,monospace}
+.hidden{display:none}
+.sitePreview{background:#f8fafc;color:#0f172a;border-radius:14px;padding:34px;min-height:360px}
+.sitePreview article{background:#fff;border:1px solid #dbe3ea;border-radius:16px;padding:34px;max-width:760px;margin:auto}
+.modified{color:#64748b;font-size:14px;margin-top:6px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px;font-size:12px;color:#b7c5d1}
+.safe{color:var(--green)}
+.warn{color:var(--amber)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">W</div>
+    <div>
+      <div><strong>WP Studio / Cured Studio</strong></div>
+      <div class="small">WordPress mission control</div>
+    </div>
+    <select>
+      <option>example.com</option>
+      <option>client-site.com</option>
+    </select>
+    <span id="env" class="pill">STAGING ACTIVE</span>
+  </div>
+  <div>
+    <button class="secondary" onclick="mode('preview')">Preview Staging</button>
+    <button id="pushTop" class="primary" onclick="pushLive()" disabled style="opacity:.4">Push to Live</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="left">
+    <div class="section">
+      <div class="h">WordPress Navigator</div>
+      <div class="nav">
+        <button class="active">Active Child Theme</button>
+        <button onclick="openFile('single.php')">single.php</button>
+        <button onclick="openFile('style.css')">style.css</button>
+        <button onclick="openFile('functions.php')">functions.php</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="h">Plugins</div>
+      <div class="nav">
+        <button>WooCommerce</button>
+        <button>Rank Math SEO</button>
+        <button>Contact Form 7</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="h">Database</div>
+      <div class="nav">
+        <button onclick="tool('database')">wp_options</button>
+        <button onclick="tool('database')">postmeta</button>
+        <button onclick="tool('database')">transients</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="h">Tools</div>
+      <div class="nav">
+        <button onclick="tool('wpcli')">WP-CLI</button>
+        <button onclick="tool('deploy')">Deployments</button>
+        <button onclick="tool('vault')">Safety Vault</button>
+        <button onclick="tool('logs')">Logs</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="filebar">
+      <div>
+        <div id="fileTitle"><strong>single.php</strong></div>
+        <div id="filePath" class="small">wp-content/themes/cured-child/single.php</div>
+      </div>
+      <div class="tabs">
+        <button id="tab-edit" class="active" onclick="mode('edit')">Edit</button>
+        <button id="tab-diff" onclick="mode('diff')">Diff</button>
+        <button id="tab-explain" onclick="mode('explain')">Explain</button>
+        <button id="tab-preview" onclick="mode('preview')">Preview</button>
+      </div>
+    </div>
+
+    <section class="work">
+      <div id="panel-edit" class="editor"><pre id="code"></pre></div>
+
+      <div id="panel-diff" class="diff hidden">
+        <h3>AI Change Summary</h3>
+        <p>Adds a subtle Last updated date below single post titles using WordPress core functions. No database writes. No production files touched.</p>
+        <hr>
+        <div class="small">wp-content/themes/cured-child/single.php</div>
+        <div class="diffline">&lt;header class="entry-header"&gt;</div>
+        <div class="diffline">  &lt;?php the_title( '&lt;h1 class="entry-title"&gt;', '&lt;/h1&gt;' ); ?&gt;</div>
+        <div class="diffline add">+ &lt;div class="entry-modified-date"&gt;</div>
+        <div class="diffline add">+   Last updated &lt;?php echo esc_html( get_the_modified_date() ); ?&gt;</div>
+        <div class="diffline add">+ &lt;/div&gt;</div>
+        <div class="diffline">&lt;/header&gt;</div>
+        <br>
+        <div class="small">wp-content/themes/cured-child/style.css</div>
+        <div class="diffline add">+ .entry-modified-date {</div>
+        <div class="diffline add">+   margin-top: 0.35rem;</div>
+        <div class="diffline add">+   color: #64748b;</div>
+        <div class="diffline add">+   font-size: 0.875rem;</div>
+        <div class="diffline add">+ }</div>
+      </div>
+
+      <div id="panel-explain" class="explain hidden">
+        <h3>Plain-English Explanation</h3>
+        <p>The change uses WordPress core function <strong>get_the_modified_date()</strong> to display the date the post was last updated.</p>
+        <p>The output is wrapped in <strong>esc_html()</strong> so the date is safely escaped before display.</p>
+        <p>The style is added to the active child theme stylesheet. No parent theme files are edited. No database rows are changed.</p>
+      </div>
+
+      <div id="panel-preview" class="previewBox hidden">
+        <div class="sitePreview">
+          <article>
+            <div class="small safe">STAGING PREVIEW</div>
+            <h1>How to Improve Your WordPress Site Without Breaking Production</h1>
+            <div id="modifiedDate" class="modified hidden">Last updated July 20, 2026</div>
+            <p>This preview represents the staging site. Production remains untouched until deploy approval.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom">
+      <div class="tooltabs">
+        <button id="tooltab-wpcli" class="active" onclick="tool('wpcli')">WP-CLI</button>
+        <button id="tooltab-deploy" onclick="tool('deploy')">Deploy Log</button>
+        <button id="tooltab-database" onclick="tool('database')">Database</button>
+        <button id="tooltab-vault" onclick="tool('vault')">Safety Vault</button>
+        <button id="tooltab-logs" onclick="tool('logs')">Logs</button>
+      </div>
+      <div class="log">
+        <div id="tool-wpcli">
+$ wp --info
+PHP binary: /usr/bin/php8.3
+WP-CLI version: 2.11.0
+Commands run against staging only.
+        </div>
+        <div id="tool-deploy" class="hidden">
+<div id="deployLog">No staged changes yet.</div>
+        </div>
+        <div id="tool-database" class="hidden">
+wp_options read-only view:
+siteurl = https://example.com
+home = https://example.com
+blog_public = 1
+        </div>
+        <div id="tool-vault" class="hidden">
+Safety Vault enabled.
+Daily snapshot: 11:55 PM
+Neutral folder: /home/account/.wp-studio/safety-vault/
+Rule: timestamped copies only. Nothing ever overwrites anything.
+        </div>
+        <div id="tool-logs" class="hidden">
+No fatal errors detected in the last 24 hours.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="right">
+    <div class="section">
+      <div class="h">Site Brain</div>
+      <div class="card">
+        <strong>Connected to staging</strong>
+        <div class="kv" style="margin-top:10px">
+          <span>WordPress</span><span>6.6.x</span>
+          <span>PHP</span><span>8.3</span>
+          <span>Server</span><span>LiteSpeed</span>
+          <span>Cache</span><span>Redis</span>
+          <span>Theme</span><span>cured-child</span>
+          <span>Production</span><span class="warn">locked</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="card green">
+        <strong>Safety Vault</strong>
+        <p class="small">Daily snapshots are enabled. Copies are saved to a neutral folder. Active files are never renamed or overwritten.</p>
+        <div class="small">Next snapshot: 11:55 PM<br>Mode: append-only</div>
+        <button class="secondary" style="margin-top:10px" onclick="snapshotNow()">Snapshot Now</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="h">AI Agent</div>
+      <textarea id="task">Add a subtle last updated date under blog post titles.</textarea>
+      <button class="primary" style="width:100%;margin-top:10px" onclick="generatePlan()">Generate Plan</button>
+    </div>
+
+    <div class="section">
+      <div id="agentMsg" class="card">Tell the agent what you want changed. It will inspect staging, propose a plan, and ask before editing.</div>
+
+      <div id="planCard" class="card amber hidden">
+        <strong>Proposed Plan</strong>
+        <ol>
+          <li>Find active single post template.</li>
+          <li>Create Safety Vault pre-risk snapshot.</li>
+          <li>Add modified date with WordPress core function.</li>
+          <li>Add subtle CSS to child theme stylesheet.</li>
+          <li>Flush staging cache and prepare preview.</li>
+        </ol>
+        <div class="row">
+          <button class="primary" onclick="approvePlan()">Approve Plan</button>
+          <button class="secondary" onclick="cancelPlan()">Cancel</button>
+        </div>
+      </div>
+
+      <div id="changesCard" class="card green hidden">
+        <strong>Changes Ready</strong>
+        <p class="small">Patch prepared. Review diff before applying to staging.</p>
+        <div class="small">single.php +3 lines<br>style.css +5 lines</div>
+        <div class="row" style="margin-top:10px">
+          <button class="secondary" onclick="mode('diff')">Review Diff</button>
+          <button class="primary" onclick="applyStaging()">Apply Staging</button>
+        </div>
+      </div>
+
+      <div id="deployCard" class="card blue hidden">
+        <strong>Deploy Review</strong>
+        <p class="small">Touches 2 files: single.php and style.css.</p>
+        <div class="small">Database changes: none<br>Risk: low<br>Rollback: will be created<br>Safety Vault: snapshot exists</div>
+        <button class="danger" style="width:100%;margin-top:10px" onclick="pushLive()">Approve Deploy to Live</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const originalSingle = `<?php
+/**
+ * Template part for displaying single posts.
+ */
+?>
+
+<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+
+  <header class="entry-header">
+    <?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
+  </header>
+
+  <div class="entry-content">
+    <?php the_content(); ?>
+  </div>
+
+</article>`;
+
+const changedSingle = `<?php
+/**
+ * Template part for displaying single posts.
+ */
+?>
+
+<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+
+  <header class="entry-header">
+    <?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
+    <div class="entry-modified-date">
+      Last updated <?php echo esc_html( get_the_modified_date() ); ?>
+    </div>
+  </header>
+
+  <div class="entry-content">
+    <?php the_content(); ?>
+  </div>
+
+</article>`;
+
+const styleCss = `/*
+Theme Name: Cured Child
+Template: cured
+*/
+
+.entry-title {
+  margin-bottom: 0;
+}`;
+
+let currentFile = "single.php";
+let applied = false;
+let deployed = false;
+
+document.getElementById("code").textContent = originalSingle;
+
+function openFile(file){
+  currentFile = file;
+  document.getElementById("fileTitle").innerHTML = "<strong>"+file+"</strong>";
+  document.getElementById("filePath").textContent = "wp-content/themes/cured-child/" + file;
+
+  if(file === "single.php") document.getElementById("code").textContent = applied ? changedSingle : originalSingle;
+  if(file === "style.css") document.getElementById("code").textContent = applied ? styleCss + `
+
+.entry-modified-date {
+  margin-top: 0.35rem;
+  color: #64748b;
+  font-size: 0.875rem;
+}` : styleCss;
+  if(file === "functions.php") document.getElementById("code").textContent = `<?php
+add_action( 'wp_enqueue_scripts', function () {
+  wp_enqueue_style( 'cured-child-style', get_stylesheet_uri() );
+} );`;
+
+  mode("edit");
+}
+
+function mode(name){
+  ["edit","diff","explain","preview"].forEach(function(m){
+    document.getElementById("panel-"+m).classList.toggle("hidden", m !== name);
+    document.getElementById("tab-"+m).classList.toggle("active", m === name);
+  });
+}
+
+function tool(name){
+  ["wpcli","deploy","database","vault","logs"].forEach(function(t){
+    document.getElementById("tool-"+t).classList.toggle("hidden", t !== name);
+    document.getElementById("tooltab-"+t).classList.toggle("active", t === name);
+  });
+}
+
+function generatePlan(){
+  document.getElementById("planCard").classList.remove("hidden");
+  document.getElementById("changesCard").classList.add("hidden");
+  document.getElementById("deployCard").classList.add("hidden");
+  document.getElementById("agentMsg").innerHTML = "<strong>Plan ready.</strong><br><span class='small'>2 files likely affected. No DB changes. Low risk. Production locked.</span>";
+}
+
+function approvePlan(){
+  document.getElementById("planCard").classList.add("hidden");
+  document.getElementById("changesCard").classList.remove("hidden");
+  document.getElementById("agentMsg").innerHTML = "<strong class='safe'>Patch prepared.</strong><br><span class='small'>Safety Vault pre-risk snapshot created. Review diff before applying to staging.</span>";
+  document.getElementById("deployLog").textContent =
+`Plan approved.
+Safety Vault snapshot created:
+staging__wp-content_themes_cured-child_single.php__timestamp__01JZ.php
+staging__wp-content_themes_cured-child_style.css__timestamp__01JZ.css
+
+Prepared patch:
+- single.php
+- style.css
+
+Awaiting staging apply.`;
+  tool("deploy");
+  mode("diff");
+}
+
+function cancelPlan(){
+  document.getElementById("planCard").classList.add("hidden");
+  document.getElementById("agentMsg").textContent = "Plan cancelled. No files changed.";
+}
+
+function snapshotNow(){
+  const now = new Date().toISOString();
+  document.getElementById("agentMsg").innerHTML = "<strong class='safe'>Safety snapshot saved.</strong><br><span class='small'>Append-only copy created at " + now + ". Nothing overwritten.</span>";
+  tool("vault");
+}
+
+function applyStaging(){
+  applied = true;
+  document.getElementById("modifiedDate").classList.remove("hidden");
+  document.getElementById("deployCard").classList.remove("hidden");
+  if(currentFile === "single.php") document.getElementById("code").textContent = changedSingle;
+  document.getElementById("agentMsg").innerHTML = "<strong class='safe'>Applied to staging.</strong><br><span class='small'>Cache flushed. Preview ready. Production untouched.</span>";
+  document.getElementById("deployLog").textContent += `
+
+Applied patch to staging.
+Running:
+$ wp cache flush
+Success: Cache flushed.
+
+Production untouched.
+Deploy review ready.`;
+  document.getElementById("pushTop").disabled = false;
+  document.getElementById("pushTop").style.opacity = "1";
+  tool("deploy");
+  mode("preview");
+}
+
+function pushLive(){
+  if(!applied){
+    alert("Apply the change to staging first.");
+    return;
+  }
+  if(deployed){
+    alert("Already deployed.");
+    return;
+  }
+  const ok = confirm("Deploy review:\n\nTouches 2 files:\n- single.php\n- style.css\n\nDatabase changes: none\nRisk: low\nRollback point will be created.\n\nPush to live?");
+  if(!ok) return;
+
+  deployed = true;
+  document.getElementById("env").textContent = "LIVE UPDATED";
+  document.getElementById("env").style.color = "var(--green)";
+  document.getElementById("env").style.borderColor = "#245b3f";
+  document.getElementById("pushTop").textContent = "Live Updated";
+  document.getElementById("pushTop").disabled = true;
+  document.getElementById("pushTop").style.opacity = ".6";
+  document.getElementById("agentMsg").innerHTML = "<strong class='safe'>Deployment complete.</strong><br><span class='small'>Rollback point created. Production cache flushed. Live site updated.</span>";
+  document.getElementById("deployLog").textContent += `
+
+Deploying to production...
+Rollback point created.
+Changed files copied.
+Production cache flushed.
+Success: Live site updated.`;
+  tool("deploy");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+﻿{
+    "project":  "WP Studio / Cured Studio",
+    "archive_created_at":  "2026-07-20T16:26:40.4132106-07:00",
+    "timestamp":  "2026-07-20_16-26-39",
+    "source":  "Founding chat emergency archive",
+    "invariant":  "Nothing ever overwrites anything",
+    "files":  [
+                  {
+                      "path":  ".gitignore",
+                      "bytes":  453,
+                      "sha256":  "CF13243C59CEDB01A7A985102949630FE0018448693D68217FA7113BD3D4E952"
+                  },
+                  {
+                      "path":  "docs/AI_BEHAVIOR.md",
+                      "bytes":  3597,
+                      "sha256":  "E4EDFE058C03F26881FDB6F3D3060AF5BC449066615587120B704FD104FD0415"
+                  },
+                  {
+                      "path":  "docs/AI_SYSTEM_PROMPT.md",
+                      "bytes":  2753,
+                      "sha256":  "A6C437EC4AD809671380823FE993408E8BD08258A73CF10D910595A98E1BA2BB"
+                  },
+                  {
+                      "path":  "docs/ARCHIVE_INFO.md",
+                      "bytes":  526,
+                      "sha256":  "65A3DDF1C376B9C5AF38BF8406AEBEE39BA8CD20A220F75D8BE978CA51C213EB"
+                  },
+                  {
+                      "path":  "docs/GITHUB_AND_ACTIONS.md",
+                      "bytes":  2565,
+                      "sha256":  "08C1A48D18894376AF5606FD64B37B8A5D37BAADE887E5AD98E7638AABF61660"
+                  },
+                  {
+                      "path":  "docs/MVP_ROADMAP.md",
+                      "bytes":  2091,
+                      "sha256":  "9C04B0A8070082A1BB3E1A4D257E28E707472F7A7741831B35979FEA06370B9A"
+                  },
+                  {
+                      "path":  "docs/PRODUCT_BRIEF.md",
+                      "bytes":  2337,
+                      "sha256":  "CFBBC97834BE9486D42889B84F36D2E96F4302118EF0F15326AC2CFBD9C7C8BC"
+                  },
+                  {
+                      "path":  "docs/SAFETY_VAULT.md",
+                      "bytes":  2066,
+                      "sha256":  "873208A01C385B120BC2CD143D0B49812527251FE60F8D0896E75BF1AEAA4A5D"
+                  },
+                  {
+                      "path":  "docs/SECURITY.md",
+                      "bytes":  5253,
+                      "sha256":  "6721F3E9679DF73C99879836B9CF0C2CF83B34C5C87B159853C64E88682C09A1"
+                  },
+                  {
+                      "path":  "docs/SITE_BRAIN.md",
+                      "bytes":  2312,
+                      "sha256":  "56762D91C7D95F551A74124B72E1BD11D5656BC2BF8ED54B6B7E21600E5BFC94"
+                  },
+                  {
+                      "path":  "docs/TOOLS.md",
+                      "bytes":  2243,
+                      "sha256":  "B2D7DE4BF65870E3B87D8139DBD0C2D89D36EE33E960F344AEDDDC6E32006971"
+                  },
+                  {
+                      "path":  "prompts/FRONTEND_PROTOTYPE_PROMPT.txt",
+                      "bytes":  1770,
+                      "sha256":  "725F80D053D600E9C02EBFCCE58B2C9E2B9BE9454AF5FA1241CEBC9299B39809"
+                  },
+                  {
+                      "path":  "prompts/MASTER_CONTINUATION_PROMPT.txt",
+                      "bytes":  2848,
+                      "sha256":  "0E6BC7CAB0E8EB5EA01AF497C1127A619364E5D8545CF8E0787000DFF3ACC22C"
+                  },
+                  {
+                      "path":  "prototypes/wp-studio-mockup.html",
+                      "bytes":  19764,
+                      "sha256":  "C6B80BF282E834956EA9F0868E86D8ABADD73D5207F73E0B0E8A653F80801463"
+                  },
+                  {
+                      "path":  "README.md",
+                      "bytes":  3253,
+                      "sha256":  "8E368964AC1271BD84D0486F208B6547B59C6728E4EADF55CEE3E60104F88D55"
+                  }
+              ]
+}

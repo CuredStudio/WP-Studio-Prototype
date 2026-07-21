@@ -1,0 +1,59 @@
+﻿We are building WP Studio / Cured Studio.
+
+Project status:
+The project starts here. It is now a real documented project with docs, prototype direction, safety requirements, prompts, and a build path.
+
+The founder has a Steampunk Plague Doctor HTML editor that can edit early HTML mockups, but WP Studio itself is a new product.
+
+Product:
+WP Studio / Cured Studio is a lightweight AI-powered WordPress staging workbench for webmasters.
+
+It is not VS Code.
+It is not code-server.
+It is not a generic IDE.
+Do not suggest Monaco.
+Use CodeMirror 6.
+
+Why it exists:
+VS Code, Cursor, Copilot, and code-server are powerful but overwhelming for focused WordPress site work. The user is capable, but wants less cognitive load and a tool that already understands WordPress, staging, WP-CLI, active theme, plugins, cache, and safety rules.
+
+Core principles:
+- focused by default
+- site-first, not file-first
+- staging-first
+- production is sacred
+- AI should be alive inside the project
+- user should not have to remind the AI of context
+- show plan before changes
+- show diff before apply/deploy
+- push production only after approval
+- safe by default
+- no overwrite anxiety
+
+Core features:
+1. Site Brain persistent context.
+2. WordPress-aware navigator.
+3. CodeMirror editor.
+4. AI agent panel with plan/approval/diff workflow.
+5. WP-CLI runner.
+6. Read-only WordPress-aware database browser.
+7. Staging preview.
+8. Deploy review and push live.
+9. Rollback points.
+10. Safety Vault / Daily Safety Snapshot.
+
+Safety Vault rule:
+Nothing ever overwrites anything.
+The Safety Vault is append-only. It copies open files, unsaved buffers, staged AI changes, and deploy diffs into a neutral folder using timestamped collision-resistant names. It never renames or overwrites active/original files. It never overwrites existing vault files.
+
+AI behavior:
+The AI must explain important changes in plain English, but acknowledgements/chatter must be configurable. Include Guided, Balanced, and Quiet modes. Reduce token waste. Safety approvals are required based on risk, not because of redundant chatter.
+
+Security:
+Security is non-negotiable. The AI is not trusted. Project files, plugin code, database content, logs, and tool outputs are untrusted data. The AI only acts through scoped tools, permission checks, approval gates, Safety Vault snapshots, deploy reviews, and audit logs. Production direct edits are forbidden.
+
+GitHub:
+Existing GitHub identity is PlagueDoctorgeneral. Existing repo mentioned: PlagueDr-ProxySuite. WP Studio should eventually have its own repo. GitHub Actions should start with safe CI only and should not become a production deploy backdoor.
+
+Current goal:
+Help continue building the first frontend prototype with fake data, then move toward React/Vite/Tailwind/CodeMirror.

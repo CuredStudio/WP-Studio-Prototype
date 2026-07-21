@@ -1,0 +1,87 @@
+﻿Build the first frontend prototype for WP Studio / Cured Studio.
+
+Use:
+- React or static HTML for first prototype
+- later Vite + React + TypeScript
+- later Tailwind CSS
+- later CodeMirror 6
+
+Do not use:
+- Monaco
+- code-server
+- VS Code-like UI
+
+Product:
+A lightweight AI-powered WordPress staging workbench.
+
+Layout:
+1. Top bar:
+   - WP Studio / Cured Studio logo
+   - site selector
+   - environment pill: STAGING ACTIVE
+   - Preview Staging button
+   - Push to Live button
+
+2. Left sidebar:
+   WordPress Navigator:
+   - Theme
+     - Active Child Theme
+     - single.php
+     - style.css
+     - functions.php
+   - Plugins
+     - WooCommerce
+     - Rank Math
+     - Contact Form 7
+   - Database
+     - wp_options
+     - postmeta
+     - transients
+   - Tools
+     - WP-CLI
+     - Logs
+     - Deployments
+     - Safety Vault
+
+3. Center panel:
+   Modes:
+   - Edit
+   - Diff
+   - Explain
+   - Preview
+
+4. Right AI panel:
+   - Site Brain context card
+   - Safety Vault card
+   - task input
+   - Generate Plan button
+   - Plan card
+   - Changed files card
+   - Deploy review card
+
+5. Bottom panel:
+   - WP-CLI
+   - Deploy Log
+   - Database
+   - Safety Vault
+   - Logs
+
+Prototype flow:
+User asks:
+Add a subtle last updated date under blog post titles.
+
+Then:
+- AI shows a plan
+- user approves
+- Safety Vault pre-risk snapshot is created
+- AI shows changed files
+- user reviews diff
+- user applies to staging
+- preview updates
+- deploy review appears
+- user pushes live
+
+Safety Vault message:
+Copies are saved to a neutral folder. Active files are never renamed or overwritten. Nothing ever overwrites anything.
+
+The goal is a convincing clickable prototype, not production backend logic.
