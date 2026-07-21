@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cured Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cured Studio: lightweight AI-powered WordPress staging workbench. Site-aware. Staging-first. Safety Vault protected.">
+<style>
+  :root {
+    --bg:#071016;
+    --panel:#0d1822;
+    --text:#d7e1ea;
+    --muted:#a7b6c5;
+    --green:#2ee68a;
+    --blue:#63b3ff;
+    --amber:#f5b942;
+    --border:#203242;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,"Segoe UI",system-ui,sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .card {
+    max-width:640px;
+    width:100%;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:32px;
+    text-align:center;
+    box-shadow:0 12px 32px rgba(0,0,0,.35);
+  }
+  h1 {
+    margin:0 0 12px;
+    font-size:2.2rem;
+    color:var(--green);
+    letter-spacing:.2px;
+  }
+  h2 {
+    margin:0 0 20px;
+    font-size:1rem;
+    font-weight:500;
+    color:var(--amber);
+  }
+  p {
+    margin:12px 0;
+    line-height:1.6;
+    color:var(--muted);
+  }
+  .actions {
+    margin-top:20px;
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  a.btn {
+    display:inline-block;
+    padding:10px 16px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+    border:1px solid var(--border);
+    color:var(--text);
+    background:#111f2b;
+  }
+  a.btn.primary {
+    background:var(--green);
+    color:#03140c;
+    border-color:transparent;
+  }
+  a.btn.secondary {
+    background:transparent;
+    color:var(--blue);
+    border-color:var(--border);
+  }
+  small.tag {
+    display:inline-block;
+    margin-top:16px;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#111f2b;
+    color:var(--muted);
+    font-size:12px;
+    border:1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Cured Studio</h1>
+    <h2>Lightweight AI-powered WordPress staging workbench.</h2>
+
+    <p>
+      Site-aware. Staging-first. Safety Vault protected.<br>
+      Not a VS Code clone.
+    </p>
+
+    <p>
+      Built by <strong>Cured Hosting</strong> for capable WordPress
+      operators who want power without the overwhelm.
+    </p>
+
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/CuredStudio">GitHub</a>
+      <a class="btn secondary" href="https://curedhosting.com">Cured Hosting</a>
+    </div>
+
+    <small class="tag">studio.curedhosting.com</small>
+  </div>
+</body>
+</html>

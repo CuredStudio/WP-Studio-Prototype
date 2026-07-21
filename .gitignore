@@ -4,6 +4,9 @@ vendor/
 
 # Builds
 dist/
+!dist/
+!dist/studio-landing/
+!dist/studio-landing/*
 build/
 .next/
 .out/
